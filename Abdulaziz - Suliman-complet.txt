@@ -1,0 +1,1800 @@
+Abdulaziz Mohammed Al-Majrafi -Suliman Mohammed Al Hinai
+
+Scenario 1: Hospital 
+
+id Number
+name String
+address String
+patients List[Patient]
+
+
+
+
+Patient 
+
+pid → Number 							
+pName → String
+Phone → String
+DOB →String
+Weight → Number
+Height →Number
+Age → Number
+Gender → String
+RelativePhone → Number
+Location → String
+
+
+
+
+pid → 1
+pName → Said
+Phone → 99999999
+DOB → 25/1/2001
+Weight → 55
+Height →170
+Age → 25
+Gender → Male
+RelativePhone → 91919191
+Location → Seeb
+
+
+
+
+Procedure
+proID → Number
+pid   → Number
+drName → String
+procedureDiscription String 
+Medicines  → List [Medicine]
+Potion  →String
+mTime  → String
+timeOfEnter → String 
+timeOfDischarge → String
+dateofPro → String
+
+
+
+
+
+proID → 2
+pid   → 1
+drName → Ali
+procedureDiscription → “ Nothing just want a sick Leave"
+Medicines  → List [Medicine]
+Potion  → “Twice time in day”
+mTime  → “After eaT”
+timeOfEnter → ”10:00 AM” 
+timeOfDischarge → ”12:00 PM”
+dateofPro →  “25/1/2026”
+
+
+—---
+
+
+
+
+
+Medicine  
+mId → Number
+mName  → String
+Prod  → String 
+Exp  → String
+SideEffect  → String
+Potion  → String
+
+
+
+
+
+Medicine  
+mId → 1
+mName  → P
+Prod  →  “10/2/2025”
+Exp  →  “10/2/2027”
+SideEffect  →  “Sleepy”
+Potion  → 10 G
+
+
+
+
+
+
+
+Room 
+
+roomNo →  Number
+drName  → String
+department → String 
+floorNo  → Number
+bedsNo → Number
+
+
+
+roomNo →  22
+drName  → Ali
+department →  “eyesDept”
+floorNo  →  2
+bedsNo → 6
+
+
+
+
+
+---Behaviours
+
+
+
+
+Hospital can … 
+
+Behaviours
+
+
+-admit a patient-->	  adds a new Patient to its list of patients
+-discharge a patient-->   removes a patient from the hospital and records the discharge
+-count patients-->	  counts all registered patients
+
+
+Patient can…
+
+Behaviours
+
+
+-add a procedure-->	 adds a new Procedure to its procedures list
+-move to a room-->       changes the assigned Room
+-update information-->	 updates the patient's personal information
+
+
+Procedure can…
+
+Behaviours
+
+-add medicine-->	 adds a new Medicine to its medicines list
+-describe itself-->	 returns the procedure description, doctor and date
+-update procedure-->	 changes the procedure information
+
+
+Medicine can…
+
+Behaviours
+
+-check expiry-->    	 checks whether the medicine is expired
+-update dosage-->	 changes the medicine dosage
+-describe itself--> 	 returns medicine details
+
+
+Room can…
+
+Behaviours
+
+
+-assign a patient-->	 assigns a patient to the room
+-count beds-->	         returns the number of beds
+-update department-->	 changes the room department
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+—------------------------------------------------------------------------------------------------------------------
+
+
+Scenario 2: Library 
+
+
+
+members 
+
+
+mid → Number 							
+mName → String
+Phone → String
+civilId → Number
+DOB →String
+Gender → String
+Location → String
+
+Books → LIST[book]
+
+
+
+
+
+
+
+
+Book
+
+Bid String
+Bname String
+Btype String
+Quanitiy  Number
+noOfPages Number
+Author String 
+dateOfPublish String
+noOfAllowedDays String
+loans → List [Loan] 
+
+
+
+Loan
+Bid → String
+dateOfBorrow → String
+dateOfReturn → String
+
+
+
+
+mid →  12							
+mName → Mohammed
+Phone → 91111111
+civilId → 141414
+DOB → “12/3/2000”
+Gender → “Male”
+Location → “Ibri”
+Books → LIST[book1,book2]
+
+
+book1
+
+Bid 1
+Bname The 100
+Btype “history”
+Quanitiy  5
+noOfPages 209
+Author “Mohammed Professor”
+dateOfPublish “20/2/2001”
+noOfAllowedDays “1 month”
+loans → List [Loan1] 
+
+Loan 1
+Bid → 5
+dateOfBorrow → “25/2/2026”
+dateOfReturn → “25/3/2026”
+
+
+
+
+
+
+
+book2
+Bid 4
+Bname “HowToLove”
+Btype  “Romance”
+Quanitiy  Number
+noOfPages 321
+Author “Abdulaziz”
+dateOfPublish “20/2/2005”
+noOfAllowedDays “1 Week”
+loans → List [Loan2] 
+
+
+
+
+Loan 2
+Bid → 5
+dateOfBorrow → “30/2/2026”
+dateOfReturn → “29/3/2026”
+
+
+
+
+---Behaviours
+
+
+
+
+Library can…
+
+
+Behaviour
+
+
+-register a member-->	   adds a new Member to the library
+-add a book-->	           adds a new Book
+-find a member-->	   searches members by name or ID
+
+
+Member can…
+
+
+Behaviour
+
+-borrow a book-->	    creates a new Loan
+-return a book-->	    completes the loan
+-count borrowed books-->    counts the books currently borrowed
+
+
+Book can…
+
+Behaviour 
+
+-update quantity-->	    changes the number of copies
+-check availability-->      checks if copies are available
+-describe itself-->	    returns the book details
+
+Loan can…
+
+Behaviour
+
+-mark as returned-->	     records the return date
+-check overdue-->	     checks whether the loan is overdue
+-calculate loan period-->    calculates the borrowing period
+
+
+
+
+—------------------------------------------------------------------------------------------------------------------
+
+Scenario 3: Restaurant Order 
+
+Customer
+Cname → String
+TableNo → Number
+
+
+
+
+
+order 
+orderID → Number
+orderTime → String
+Customization → String
+items →  List [item]
+totalPrice → Number
+
+
+
+
+
+
+
+Item 
+itemName → String
+itemtype → String
+dishs  → List[Dish] 
+ItemQuantity → Number
+ExpDate: → String
+itemPrice → Number
+tax →  Number
+
+
+Dish 
+DishType → String
+DishSize  → String
+
+
+
+Customer
+Cname → Said
+TableNo → 101
+
+order 
+orderID 12
+orderTime 12:00 pm 
+Customization → Extra katchap 
+items List [item1, item2]
+tax 0.05 
+totalPrice 1.750 
+
+
+
+
+
+Item 1
+itemName Sandwich
+itemtype Sandwich
+dishs List[dish1]
+ItemQuantity 2
+ExpDate: 26/7/2026
+itemPrice 0.400
+
+
+Dish 
+DishType → Blastic 
+DishSize → Small
+
+
+
+
+
+
+Item 2
+itemName  Chicken Burger
+itemtype Burgers
+dishs List[dish1]
+ItemQuantity 1
+ExpDate: 26/8/2026
+itemPrice 0.800
+
+Dish 
+DishType → Blastic 
+DishSize → Medium
+
+
+
+
+
+---Behaviours
+
+
+
+Customer can…
+
+
+Behaviour
+
+
+-create an order-->	  creates a new Order
+-cancel an order-->	  removes an existing Order
+-view orders-->	          displays all customer orders
+
+
+
+Order can…
+
+Behaviour
+
+
+-add an item-->	          adds a new Item
+-calculate total-->	  calculates the total order price
+-update customization-->  changes the special request
+
+
+Item can…
+
+
+Behaviour
+
+-change quantity-->	 updates the item quantity
+-line total-->	         calculates quantity × price
+-remove item-->	         removes the item from the order
+
+
+Dish can…
+
+Behaviour
+
+
+-change size-->	         updates the dish size
+-update type-->	         changes the dish type
+-describe itself-->	 returns dish information
+
+
+
+
+
+
+
+__________________________________________________________________
+
+
+
+Scenario 4: Airline Flight
+
+
+
+
+
+
+flight 
+CompanyName → String
+flightNo → String
+From Country → String
+To Country  → String
+DepresureTime → String
+ArrivalTime → String 
+GateNo → String
+OpenGate → String
+ 
+
+booking
+bookingId → String
+bookingDate → String
+bookingStatus → String
+numberofpassengers → Number
+TotalPrice →  Number
+
+passenger  
+passengerID→ String
+Pname  → String
+Gender → String
+BirthofDate → String
+Phone → String
+
+seat  
+seatNumber → String
+seatClass  → String
+seatPossition → String
+status → String
+price → number
+
+
+
+
+
+
+flight 
+CompanyName → SalamAir
+flightNo → 202
+FromCity→ Muscat
+To Country  → Barcelona
+DepresureTime → “2:00 Am”
+ArrivalTime →  “3:00 Pm”
+GateNo → “G6”
+OpenGate → String
+bookings  List [b1]
+
+
+ 
+
+booking b1
+bookingId → 12
+bookingDate → “26/7/2026”
+bookingStatus → “Pending”
+TotalPrice →  Number
+passengers  List [p1,p2 ]
+
+
+passenger  p1
+passengerID → 1
+Pname  → Fatima
+Gender → Female
+BirthofDate → “26/8/2026”
+Phone → 9111111
+passengers  List [s1]
+
+
+passenger  p2
+passengerID → 1
+Pname  → Abdulaziz 
+Gender → Male
+BirthofDate → “26/8/2026”
+Phone → 9111111
+passengers  List [s2]
+
+
+
+seat  s1
+seatNumber → 12
+seatClass  → “VIP”
+seatPossition → “Windo”
+status → “Available”
+price → 200
+seat  s2
+seatNumber → 13
+seatClass  → “VIP”
+seatPossition → “middlel”
+status → “Available”
+price → 200
+
+
+
+
+---Behaviours
+
+
+
+Flight can…
+
+
+Behaviour
+
+
+-add a booking-->          adds a new Booking
+-cancel a booking-->	   removes a booking
+-count available seats-->  counts all unreserved seats
+
+
+Booking can…
+
+
+Behaviour
+
+-assign passengers-->	   links passengers to the booking
+-calculate total price-->  calculates booking cost
+-confirm booking-->	   changes booking status to confirmed
+
+
+Passenger can…
+
+
+Behaviour
+
+
+-choose a seat-->	   selects a Seat
+-update information-->	   updates passenger details
+-view booking-->	   displays booking information
+
+Seat can…
+
+Behaviour
+
+-reserve seat-->	   changes seat status to reserved
+-mark available-->	   makes the seat available again
+-update seat class-->	   changes the seat class
+
+
+
+
+
+
+
+
+
+________________________________________________________________
+
+
+
+Scenario 5: Online Shop 
+
+shoppers 
+
+purchase 
+
+line item 
+
+product 
+pid
+pname
+
+
+
+
+Scenario 5: Online Shop 
+
+customer
+
+cusID →NUMBER
+cusNAME → STRING
+cusNUMBER →  STRING
+cusLOCATION → STRING
+cusEMAIL → STRING
+cusAGE → NUMBER
+
+
+
+
+cusID →35646
+cusNAME → “Said”
+cusNUMBER →  73435454
+cusLOCATION → “Dhank”
+cusEMAIL → said@gmail.com
+cusAGE → 23
+
+
+
+purchases list [purchases1,purchases 2 ]
+
+purchases
+
+pID 
+pNAME → STRING
+pTYPE → STRING
+pQUANTITY  → NUMBER
+pTOTALPRICE → NUMBER
+
+itemLIST[Item1,Item2]
+
+iID →  NUMBER
+iNAME → STRING
+iQUANTITY → NUMBER
+iPRICE → NUMBER
+
+
+purchases list [purchases1 ]
+
+purchases1
+
+pID → 123
+pNAME → juice
+pTYPE → Drink
+pQUANTITY  → 2
+pTOTALPRICE → 20
+
+itemLIST[Item1]
+
+Item1
+
+iID →1
+iNAME → Orangejuice
+iQUANTITY → 2
+iPRICE → 10
+
+
+
+purchases list [purchases2 ]
+
+purchases2
+
+pID → 254
+pNAME → Burger
+pTYPE → Fastfood
+pQUANTITY  → 2
+pTOTALPRICE → 20
+
+itemLIST[Item2]
+
+Item2
+
+iID →2
+iNAME → BeefBurger
+iQUANTITY → 2
+iPRICE → 10
+
+
+delivery 
+
+cusNAME → STRING
+cusPHONE → STRING
+orderNUMBER → NUMBER
+cusLOCATION → STRING
+streetNAME → STRING
+
+
+
+delivery 
+
+cusNAME → “Said”
+cusPHONE → 96853268
+orderNUMBER → 23
+cusLOCATION → Ibri
+streetNAME → Al455
+
+
+
+
+
+---Behaviours
+
+
+
+Customer can…
+
+
+
+Behaviour
+
+
+-create a purchase-->	 creates a new Purchase
+-cancel a purchase-->	 cancels a Purchase
+-view purchases-->       displays purchase history
+
+
+
+Purchase can…
+
+
+Behaviour	
+
+-add an item-->	         adds an Item
+-remove an item-->  	 removes an Item
+-calculate total-->      price	calculates the purchase total
+
+
+
+Item can…
+
+Behaviour	
+
+-update quantity-->	 changes the quantity
+-calculate price-->	 calculates item price
+-describe itself-->	 returns item details
+
+
+
+
+Delivery can…
+
+
+Behaviour	
+
+
+-schedule delivery-->	 schedules a delivery time
+-update address-->	 changes the delivery address
+-confirm delivery-->	 marks the order as delivered
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+—---------------------------------------------------------
+
+
+
+
+
+
+
+Scenario 6: Gym
+
+
+members 
+
+mID → NUMBER
+mNAME → STRING
+mPHONE → STRING
+mAGE → NUMBER
+mWEIGHT → NUMBER
+mLENGTH → NUMBER
+
+
+
+members 
+
+mID → 2344
+mNAME → Said
+mPHONE → 98563756
+mAGE → 22
+mWEIGHT → 50
+mLENGTH → 150
+
+
+
+membership 
+
+memTYPE → STRING
+memBERIOD → STRING
+memPRICE → NUMBER
+
+
+membership 
+
+memTYPE → “Cardio”
+memBERIOD → 30 days
+memPRICE → 15
+
+
+Class list [class1,class2]
+
+memNAME → STRING
+classNAME → STRING
+classSTART → STRING
+classEND → STRING
+coachNAME → STRING
+roomNUMBER → NUMBER
+classattended → STRING
+Class list [class1]
+
+memNAME → “Said”
+classNAME → weight loss
+classSTART → 8 AM
+classEND → 10 AM
+coachNAME → “Coach Emonn”
+roomNUMBER → 2
+classattended → attend
+
+
+Class list [class2]
+
+memNAME → “Yousef”
+classNAME → weight loss
+classSTART → 10 AM
+classEND → 12 PM
+coachNAME → “Coach Emonn”
+roomNUMBER → 3
+classattended → notattend
+
+
+
+
+
+---Behaviours
+
+
+
+
+Member can…
+
+
+Behaviour
+	
+-register membership-->	registers a Membership
+-attend a class-->  	joins a Class
+-update profile-->  	updates personal information
+
+
+
+Membership can…
+
+
+Behaviour
+
+-renew membership-->	extends the membership period
+-update membership-->	changes membership details
+-calculate fee-->	returns the membership fee
+
+
+
+Class can…
+
+
+Behaviour	
+
+-register a member-->	adds a Member to the class
+-mark attendance-->	records attendance
+-update schedule-->v	changes class time
+
+
+
+
+
+
+
+
+—--------------------------------------------------
+
+
+Scenario 7: Music Playlist App 
+
+
+users 
+
+usNAME→ STRING
+usID→ NUMBER
+
+
+
+
+users 
+
+usNAME→ Mohammed
+usID→ 1867
+
+
+
+
+
+
+
+
+playlists List[list1,list2]
+
+
+plNAME→ STRING
+tracksNUMPER→ NUMBER
+pTYPE→ STRING
+
+
+tracks list[track1,track2 ]
+
+tNAME→ STRING
+iTime→ STRING
+
+
+
+playlists List[list1]
+
+list1
+
+plNAME→ “naturesound”
+tracksNUMPER→ 2
+pTYPE→ “Musi”
+
+
+tracks list[track1 ]
+
+track1
+tNAME→ “Seawaves”
+iTime→ 3:55 s
+
+
+track2
+tNAME→ “Sandwaves”
+iTime→ 3:44 s
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+playlists List[list2]
+
+list2
+
+plNAME→ “Animalsounds”
+tracksNUMPER→ 2
+pTYPE→ “Audioclip”
+
+
+tracks list[track1 ]
+
+track1
+tNAME→ “Roa rof thelion”
+iTime→ 5:55 s
+
+tracks list[track2 ]
+
+track2
+tNAME→ “Brush the horse”
+iTime→ 2:45 s
+
+
+
+album 
+
+alNAME→ STRING
+altraksNumber→ STRING
+alcontents→ STRING
+
+
+
+album 
+
+alNAME→ “Mixed”
+altraksNumber→ 2
+alcontents→[traks]
+
+
+
+
+
+---Behaviours
+
+
+
+User can…
+
+
+Behaviour
+	
+-create a playlist-->	creates a new Playlist
+-delete a playlist-->	removes a Playlist
+view playlists-->	displays all playlists
+
+
+
+-Playlist can…
+
+
+Behaviour
+	
+-add a track-->	        adds a Track
+-remove a track-->	removes a Track
+-count tracks-->	counts all tracks
+
+
+
+Track can…
+
+
+Behaviour	
+
+-play-->	       starts playing the track
+-pause-->	       pauses the track
+-update details-->     changes track information
+
+
+Album can…
+
+Behaviour
+
+-add tracks-->	       adds Tracks
+-remove tracks-->      removes Tracks
+-describe itself-->    returns album details
+
+
+
+
+
+
+---------------------------------------------------------------------------------------------------------
+
+
+Scenario 8: Construction Project 
+
+
+project
+
+projectNAME→ STRING
+projectNUMBER→ NUMBER
+projectLOCATION→ STRING
+projectPRICE→ NUMBER
+projectPERIOD→ STRING
+
+
+
+phases  List[phases1,phases 2]
+
+
+phase
+
+phaseNAME→ STRING
+phaseSTART→ STRING
+phaseEND→ STRING
+phaseCOST→NUMBER 
+
+
+task list[task 1,task 2]
+
+task 
+
+taskNAME→ STRING
+taskPERIOD→ STRING
+taskCOST→NUMBER
+
+
+
+
+
+
+
+
+worker list[worker ]
+
+worker 
+workerNAME→ STRING
+workerID→NUMBER
+workerPHONE→ STRING
+workerAGE→NUMBER
+workerCOUNTRY→ STRING
+
+
+project
+
+projectNAME→ “Hotel”
+projectNUMBER→ 23
+projectLOCATION→ Muscat
+projectPRICE→ 1000000
+projectPERIOD→ 1 year
+
+
+
+ 
+phases  List[phases1]
+
+
+phase1
+
+phaseNAME→ “Laying the foundation”
+phaseSTART→1/1/2022
+phaseEND→ 1/2/2022
+phaseCOST→500000
+
+
+task list[task 1]
+
+task1 
+
+taskNAME→ “digging”
+taskPERIOD→ 3 months
+taskCOST→250000
+
+
+
+
+
+worker list[worker1 ]
+
+worker1
+workerNAME→ Mohammed
+workerID→436346
+workerPHONE→ 4634636
+workerAGE→35
+workerCOUNTRY→ India
+
+
+
+
+
+
+
+task list[task 2]
+
+task2
+
+taskNAME→ “Pouring concrete”
+taskPERIOD→ 3 months
+taskCOST→250000
+
+
+
+
+
+worker list[worker2 ]
+
+worker2
+workerNAME→ Said
+workerID→574567
+workerPHONE→ 54675656
+workerAGE→30
+workerCOUNTRY→ Iran
+
+
+
+
+
+phase2
+
+phaseNAME→ “Building the structure”
+phaseSTART→1/6/2022
+phaseEND→ 1/12/2022
+phaseCOST→500000
+
+
+task list[task 1]
+
+task1 
+
+taskNAME→ “Building walls”
+taskPERIOD→ 4 months
+taskCOST→300000
+
+
+
+
+
+worker list[worker1 ]
+
+worker1
+workerNAME→ Salim
+workerID→56456
+workerPHONE→ 57457464
+workerAGE→25
+workerCOUNTRY→ India
+
+
+
+
+
+
+task list[task 2]
+
+task2
+
+taskNAME→ “Furnishing”
+taskPERIOD→ 2 months
+taskCOST→200000
+
+
+
+
+
+
+
+
+worker list[worker2 ]
+
+worker2
+workerNAME→ Khalid
+workerID→68567
+workerPHONE→ 68565658
+workerAGE→33
+workerCOUNTRY→ Iran
+
+
+
+
+
+---Behaviours
+
+
+
+Project can…
+
+Behaviour
+	
+-add a phase-->	                adds a new Phase
+-calculate total cost-->	calculates the total project cost
+-update project period-->	changes the project duration
+
+
+
+Phase can…
+
+
+Behaviour
+	
+-add a task-->	adds a Task
+-calculate phase cost-->	calculates the phase cost
+-update dates-->	        changes start and end dates
+
+
+
+Task can…
+
+
+Behaviour
+	
+-assign a worker-->	       assigns a Worker
+-update status-->	       changes task status
+-calculate cost-->	       returns task cost
+
+
+
+Worker can…
+
+
+Behaviour
+
+-complete a task-->	       marks the task as completed
+-update information-->	       changes worker details
+-describe itself-->	       returns worker information
+
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------------------------------------------
+Scenario 9: University Department
+
+
+
+university department 
+
+udNAME→ STRING
+udCODE→ STRING
+udNUMBER→ STRING
+udEMAIL→ STRING
+udpresident→ STRING
+
+program
+
+programNAME→ STRING
+programPERIOD→ STRING
+programCODE→ STRING
+udLEADER→ STRING
+
+
+semesters list [semester1,semester2]
+
+semester
+semNAME→ STRING
+semNUMBER→ STRING
+semSTART→ STRING
+semEND→ STRING
+
+
+
+
+
+
+
+
+
+courses list[course1,course2]
+
+course
+couNAME→ STRING
+couCODE→ STRING
+couMR→ STRING
+couROOM→ STRING
+couPASSGRADE→ NUMBER
+couTIME→ STRING
+
+student list[student1,student]
+
+student
+stuNAME→ STRING
+stuID→ NUMBER
+stuLEVEL→ STRING
+stuGRADE→ NUMBER
+stuSTATE→ STRING
+
+
+
+
+
+university department 
+
+udNAME→ “ENGINEERING DEP”
+udCODE→ “ENG”
+udNUMBER→ 1
+udEMAIL→ eng@gmail.com
+udpresident→ DR.NASSER SALIM
+
+
+program
+
+programNAME→ Electronic Engineering
+programPERIOD→ 6 months
+programCODE→ TE
+udLEADER→DR.KUMAR
+
+
+semesters list [semester1,semester2]
+
+semester1
+semNAME→ summer 
+semNUMBER→ sem1
+semSTART→ 1/2/2025
+semEND→ 1/3/2025
+
+courses list[course1,course2]
+
+course1
+couNAME→ELECTRONIC1
+couCODE→ TE001
+couMR→ DR.ANTONY
+couROOM→ 12
+couPASSGRADE→ 65%
+couTIME→ 2 HOURS
+
+course2
+couNAME→ELECTRONIC2
+couCODE→ TE002
+couMR→ DR.ANTONY
+couROOM→ 13
+couPASSGRADE→ 65%
+couTIME→ 2 HOURS
+
+student list[student1,student]
+
+student1
+stuNAME→ Said
+stuID→ 2354
+stuLEVEL→ diploma 
+stuGRADE→ 2.7
+stuSTATE→ PASS
+
+student2
+stuNAME→ Said
+stuID→ 2354
+stuLEVEL→ diploma 
+stuGRADE→ 2.7
+stuSTATE→ PASS
+
+
+
+
+semester2
+semNAME→ autumn
+semNUMBER→ sem2
+semSTART→ 1/4/2025
+semEND→ 1/7/2025
+
+
+
+courses list[course1,course2]
+
+course1
+couNAME→TELECOMMUNICATION 1
+couCODE→ TE003
+couMR→ DR.ANTONY
+couROOM→ 12
+couPASSGRADE→ 65%
+couTIME→ 2 HOURS
+
+course2
+couNAME→TELECOMMUNICATION 1
+couCODE→ TE004
+couMR→ DR.ANTONY
+couROOM→ 13
+couPASSGRADE→ 65%
+couTIME→ 2 HOURS
+
+student list[student1,student]
+
+student1
+stuNAME→ Said
+stuID→ 2354
+stuLEVEL→ diploma 
+stuGRADE→ 2.7
+stuSTATE→ PASS
+
+student2
+stuNAME→ Said
+stuID→ 2354
+stuLEVEL→ diploma 
+stuGRADE→ 2.7
+stuSTATE→ PASS
+
+
+
+---Behaviours
+
+
+
+
+
+Department can…
+
+
+Behaviour	
+
+-add a program-->	adds a new Program
+-search a program-->	searches programs
+-count programs-->	counts all programs
+
+
+
+Program can…
+
+
+Behaviour	
+
+-add a semester-->	adds a Semester
+-calculate duration-->	returns program duration
+-update information-->	changes program details
+
+
+Semester can…
+
+
+Behaviour	
+
+-add a course-->	adds a Course
+-count courses-->	counts all courses
+-update schedule-->	changes semester dates
+
+
+Course can…
+
+Behaviour	
+
+-enroll a student-->	  adds a Student
+-assign an instructor-->  assigns a lecturer
+-update pass grade-->     changes the passing grade
+
+
+
+Student can…
+
+
+Behaviour
+	
+-register for a course-->	joins a Course
+-view grades-->	                displays grades
+-update information-->	        changes student details
+
+
+
+
+---------------------------------------------------------------------------------------------------------------
+
+
+Scenario 10: Car Rental
+
+
+Car Rental
+crNAME→ STRING
+crLOCATION→ STRING
+crOPEN→ STRING
+crCLOSE→ STRING
+crPHONE→ STRING
+crEMAIL → NUMBER
+
+
+customers list [customer1,customer2]
+customers
+cusNAME→ STRING
+cusID→ NUMBER
+cusPHONE→ STRING
+cusAGE→ NUMBER
+cusEMAIL→ STRING
+
+
+
+rental agreement
+raNAME→ STRING
+raNUMBER→ STRING
+raSTART→ STRING
+raEND→ STRING
+raCOST→ NUMBER
+
+
+
+car details
+carNAME→ STRING
+carNUMBER→ STRING
+carCOLOR→ STRING
+carMODEAL→ NUMBER
+carTYPE→ STRING
+service list[service1,service2]
+
+
+serviceTYPE→ STRING
+service TIME→ STRING
+service COST→ NUMBER
+
+
+
+Car Rental
+crNAME→ “Toyota Company”
+crLOCATION→ Muscat
+crOPEN→ 8 AM
+crCLOSE→ 2 PM
+crPHONE→ 23764986
+crEMAIL → toyota@gmail.com
+customers list [customer1,customer2]
+
+
+
+customers1
+cusNAME→ Said
+cusID→ 3657
+cusPHONE→ 96785435
+cusAGE→ 30
+cusEMAIL→ said@gmail.com
+
+
+rental agreement1
+raNAME→ car rental
+raNUMBER→ 1
+raSTART→ 1/1/2026
+raEND→ 1]/3/2026
+raCOST→ 200
+
+
+
+car details
+carNAME→ Mazda
+carNUMBER→ 1/A
+carCOLOR→ Green
+carMODEAL→ 2026
+carTYPE→ Familycar
+service list[service1,service2]
+
+
+service1
+serviceTYPE→ oil change
+service TIME →10 AM
+service DATE→1/2/2026
+service COST→ 10 OR
+
+
+
+service2
+serviceTYPE→ oil change
+service TIME →11 AM
+service DATE→25/2/2026
+service COST→ 10 OR
+
+
+
+customer2
+cusNAME→ Mohammed
+cusID→ 8475
+cusPHONE→ 98765984
+cusAGE→ 30
+cusEMAIL→ mohammed@gmail.com
+
+
+
+rental agreement1
+raNAME→ car rental
+raNUMBER→ 2
+raSTART→ 1/6/2026
+raEND→ 1]/9/2026
+raCOST→ 200
+
+
+
+car details
+carNAME→ Mazda
+carNUMBER→ 2/A
+carCOLOR→ Green
+carMODEAL→ 2026
+carTYPE→ Familycar
+service list[service1,service2]
+
+
+
+service1
+serviceTYPE→ oil change
+service TIME →10 AM
+service DATE→1/7/2026
+service COST→ 10 OR
+
+
+
+service2
+serviceTYPE→ oil change
+service TIME →11 AM
+service DATE→25/8/2026
+service COST→ 10 OR
+
+
+
+---Behaviours
+
+
+Car Rental can…
+
+
+Behaviour
+
+	
+-register a customer-->	        adds a Customer
+-create a rental agreement-->	creates a new Rental Agreement
+-count customers-->	        counts all customers
+
+
+Customer can…
+
+
+Behaviour	
+
+-rent a car-->	                creates a Rental Agreement
+-return a car-->	        finishes the rental
+-view rentals-->	        displays rental history
+
+
+
+
+Behaviour	
+
+
+-assign a car-->	        links a Car to the agreement
+-calculate rental cost-->	calculates total rental cost
+-update rental period-->	changes rental dates
+
+
+
+Car can…
+
+
+
+Behaviour	
+
+-mark as rented-->	         changes the car status to rented
+-mark as available-->          	 makes the car available again
+-update details-->	         changes car information
+
+
+Service can…
+
+
+Behaviour
+	
+-record maintenance-->	         adds a maintenance record
+-update service date-->	         changes the service date
+-describe itself-->	         returns service details
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
