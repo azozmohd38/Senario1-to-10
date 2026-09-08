@@ -12,7 +12,7 @@ patients List[Patient]
 
 Patient 
 
-pid → Number 							
+pid : Number 							
 pName → String
 Phone → String
 DOB →String
