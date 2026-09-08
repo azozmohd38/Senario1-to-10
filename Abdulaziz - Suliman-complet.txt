@@ -16,7 +16,7 @@ pid : Number
 pName : String
 Phone : String
 DOB :String
-Weight → Number
+Weight : Number
 Height →Number
 Age → Number
 Gender → String
