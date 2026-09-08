@@ -15,7 +15,7 @@ Patient
 pid : Number 							
 pName : String
 Phone : String
-DOB →String
+DOB :String
 Weight → Number
 Height →Number
 Age → Number
